@@ -6,10 +6,7 @@ const uploaddb = async () => {
   const mongoUrl = process.env.MONGO_URI || 'mongodb://localhost:27017/SuveySay'; // Use environment variable or fallback to local
 
   try {
-    await mongoose.connect(mongoUrl, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    await mongoose.connect(mongoUrl);
     console.log('MongoDB connected successfully');
   } catch (error) {
     console.error('Error connecting to MongoDB:', error);
